@@ -1,7 +1,8 @@
-let numeroSecreto = generarNumeroSecreto();
+let numeroSecreto = 0;
 let intentos = 0;
 let listaNumerosSorteados = [];
 let numeroMaximo = 10;
+
 
 
 function asignarTextoElemento(elemento, texto) {
@@ -34,20 +35,18 @@ function limpiarCaja() {
 }
 
 function generarNumeroSecreto() {
-    // Si ya sorteamos todos los números posibles
-    if (listaNumerosSorteados.length === numeroMaximo) {
-        asignarTextoElemento('p', 'Ya no hay más números para jugar, reinicia el juego');
-        return null; // Retorna null para indicar que no se pudo generar un número.
-    } else {
-        let numeroGenerado = Math.floor(Math.random() * numeroMaximo) + 1;
-        console.log(numeroGenerado);
-        console.log(listaNumerosSorteados);
+    let numeroGenerado =  Math.floor(Math.random()*numeroMaximo)+1;
 
-        // Si el número generado ya está en la lista, llama a la función de nuevo
+    console.log(numeroGenerado);
+    console.log(listaNumerosSorteados);
+    //Si ya sorteamos todos los números
+    if (listaNumerosSorteados.length == numeroMaximo) {
+        asignarTextoElemento('p','Ya se sortearon todos los números posibles');
+    } else {
+        //Si el numero generado está incluido en la lista 
         if (listaNumerosSorteados.includes(numeroGenerado)) {
             return generarNumeroSecreto();
         } else {
-            // Si el número es nuevo, lo agrega a la lista y lo retorna
             listaNumerosSorteados.push(numeroGenerado);
             return numeroGenerado;
         }
